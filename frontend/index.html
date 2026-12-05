@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Световой синтезатор</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23f15a22'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <header class="hero-card">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="200" fill="#3a45b0"/>
+            <circle cx="118" cy="104" r="74" fill="#5d68d6"/>
+            <circle cx="118" cy="104" r="36" fill="#f0c445"/>
+            <circle cx="118" cy="104" r="14" fill="#2b2b2b"/>
+            <rect x="112" y="40" width="12" height="40" rx="4" fill="#fff6e4"/>
+            <g fill="#e23b3b" transform="translate(214 24)"><ellipse cx="8" cy="26" rx="8" ry="5.5"/><rect x="14.2" y="2" width="3.4" height="24"/><path d="M17.6 2c9 2.6 15 7 15 7v4.4c-7.2-2.6-15-5.4-15-5.4V2z"/></g>
+            <g fill="#3c9a4a" transform="translate(236 96) scale(0.85)"><ellipse cx="8" cy="26" rx="8" ry="5.5"/><rect x="14.2" y="2" width="3.4" height="24"/><path d="M17.6 2c9 2.6 15 7 15 7v4.4c-7.2-2.6-15-5.4-15-5.4V2z"/></g>
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <p class="mark">Детская студия</p>
+          <h1>Световой синтезатор</h1>
+          <p class="lede">Выбери три звука и разложи их по крутилке: слева, в центре и справа. Потом отправь их в свою плату.</p>
+        </div>
+      </header>
+
+      <aside id="teacher" class="teacher">
+        <button id="teacher-toggle" class="teacher-toggle" type="button" aria-expanded="false" aria-controls="teacher-body">
+          Для преподавателя
+        </button>
+        <div id="teacher-body" class="teacher-body" hidden>
+          <p class="teacher-label" id="port-label">COM-порт</p>
+          <div class="port-row">
+            <select id="port-select" aria-labelledby="port-label">
+              <option value="">Ищу порты…</option>
+            </select>
+            <button id="port-refresh" class="refresh" type="button">Обновить</button>
+          </div>
+          <p id="port-note" class="port-note"></p>
+          <p class="teacher-label">Загрузчик</p>
+          <div class="boot" role="group" aria-label="Загрузчик">
+            <button type="button" data-boot="old">Old Bootloader</button>
+            <button type="button" data-boot="new">New Bootloader</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <main>
+      <section class="poster sounds-poster" aria-labelledby="sounds-title">
+        <div class="section-head">
+          <h2 id="sounds-title">Звуки</h2>
+          <p id="hint" class="hint">Нажми на карточку — звук сразу заиграет. Потом положи его в Лево, Центр или Право.</p>
+        </div>
+        <div id="gallery" class="gallery"></div>
+      </section>
+
+      <section class="poster pot-poster" aria-labelledby="pot-title">
+        <div class="section-head pot-head">
+          <h2 id="pot-title">Крутилка</h2>
+          <p class="hint">На плате ручка смешивает эти три звука: от левого края через центр к правому.</p>
+        </div>
+        <div class="pot">
+          <svg class="pot-art" viewBox="0 0 640 180" role="img" aria-label="Схема потенциометра с тремя положениями">
+            <path d="M70 150C70 46 570 46 570 150" fill="none" stroke="#2b2b2b" stroke-width="18" stroke-linecap="round"/>
+            <path d="M88 146C96 64 544 64 552 146" fill="none" stroke="#f0c445" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="96" cy="142" r="16" fill="#ee5c32"/>
+            <circle cx="320" cy="50" r="16" fill="#f0c445"/>
+            <circle cx="544" cy="142" r="16" fill="#3a45b0"/>
+            <g transform="translate(320 128)">
+              <circle r="38" fill="#2b2b2b"/>
+              <circle r="24" fill="#f0c445"/>
+              <rect x="-5" y="-54" width="10" height="34" rx="4" fill="#fff6e4"/>
+            </g>
+          </svg>
+          <div id="slots" class="slots"></div>
+        </div>
+      </section>
+
+      <section class="launch">
+        <div id="status" class="status" hidden></div>
+        <div class="launch-actions">
+          <button id="upload" class="upload" type="button">
+            <span id="upload-label">ЗАГРУЗИТЬ В МОЙ СИНТЕЗАТОР!</span>
+          </button>
+          <button id="pause-upload" class="pause-upload" type="button" hidden>ПАУЗА ЗАГРУЗКИ</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <noscript>
+    <p class="noscript">Включи JavaScript в браузере. Интернет для этой страницы не нужен.</p>
+  </noscript>
+  <script src="app.js?v=16"></script>
+</body>
+</html>
