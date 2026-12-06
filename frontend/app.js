@@ -6,62 +6,78 @@ function scene(field, disk, body) {
   return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="${field}"/><circle cx="118" cy="104" r="74" fill="${disk}"/>${body}${note("#e23b3b", 214, 18, 1)}${note("#2f6adf", 250, 78, 0.82)}${note("#3c9a4a", 206, 118, 0.7)}</svg>`;
 }
 
-const SOUNDS = [
+const PALETTES = {
+  sun: { field: "#f0c445", disk: "#ffe7a8" },
+  sea: { field: "#3a45b0", disk: "#5d68d6" },
+  fox: { field: "#ee5c32", disk: "#ff8664" },
+};
+
+const EMOJI_FONT = "'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+
+function emojiArt(tone, emoji) {
+  const palette = PALETTES[tone];
+  return scene(
+    palette.field,
+    palette.disk,
+    `<text x="118" y="106" font-size="80" text-anchor="middle" dominant-baseline="central" font-family="${EMOJI_FONT}">${emoji}</text>`
+  );
+}
+
+// Пружина рисуется вручную: подходящего эмодзи нет.
+const SPRING_ART = scene(
+  PALETTES.sun.field,
+  PALETTES.sun.disk,
+  `<rect x="94" y="44" width="48" height="12" rx="6" fill="#2b2b2b"/><path d="M118 56L96 66L140 78L96 90L140 102L96 114L140 126L118 140" fill="none" stroke="#ee5c32" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="88" y="140" width="60" height="14" rx="6" fill="#2b2b2b"/>`
+);
+
+const GROUPS = [
   {
-    id: "bell",
-    name: "Колокольчик",
-    color: "#f0c445",
-    art: scene("#f0c445", "#ffe7a8", `<path fill="#ee5c32" d="M118 46c-34 8-50 42-50 66h100c0-24-16-58-50-66z"/><rect x="64" y="110" width="108" height="14" rx="6" fill="#ee5c32"/><circle cx="118" cy="136" r="11" fill="#2b2b2b"/><rect x="112" y="26" width="12" height="22" rx="4" fill="#ee5c32"/>`),
+    id: "events",
+    title: "События и удары",
+    hint: "Короткие звуки: щипок, бам, динь!",
+    tag: "удар",
   },
   {
-    id: "rain",
-    name: "Дождь",
-    color: "#3a45b0",
-    art: scene("#3a45b0", "#5d68d6", `<g fill="#fffaf0"><ellipse cx="92" cy="112" rx="40" ry="24"/><ellipse cx="128" cy="100" rx="34" ry="26"/><ellipse cx="64" cy="106" rx="26" ry="18"/></g><g fill="#8fd4ff"><rect x="74" y="132" width="8" height="24" rx="4"/><rect x="102" y="136" width="8" height="28" rx="4"/><rect x="130" y="132" width="8" height="22" rx="4"/></g>`),
-  },
-  {
-    id: "laser",
-    name: "Лазер",
-    color: "#ee5c32",
-    art: scene("#ee5c32", "#ff8664", `<polygon points="28,156 196,78 196,122" fill="#ffe08a"/><circle cx="196" cy="100" r="24" fill="#fff6e4"/><circle cx="196" cy="100" r="10" fill="#2b2b2b"/>`),
-  },
-  {
-    id: "robot",
-    name: "Робот",
-    color: "#3a45b0",
-    art: scene("#3a45b0", "#5d68d6", `<rect x="78" y="62" width="84" height="72" rx="16" fill="#fff6e4"/><rect x="112" y="38" width="10" height="26" fill="#fff6e4"/><circle cx="117" cy="32" r="9" fill="#ee5c32"/><circle cx="104" cy="90" r="8" fill="#2b2b2b"/><circle cx="136" cy="90" r="8" fill="#2b2b2b"/><rect x="100" y="112" width="40" height="8" rx="4" fill="#ee5c32"/>`),
-  },
-  {
-    id: "organ",
-    name: "Орган",
-    color: "#f0c445",
-    art: scene("#f0c445", "#ffe7a8", `<rect x="40" y="78" width="168" height="74" rx="8" fill="#fffaf0"/><g fill="#2b2b2b"><rect x="66" y="78" width="14" height="42"/><rect x="96" y="78" width="14" height="42"/><rect x="126" y="78" width="14" height="42"/><rect x="156" y="78" width="14" height="42"/></g>`),
-  },
-  {
-    id: "bass",
-    name: "Бас",
-    color: "#ee5c32",
-    art: scene("#ee5c32", "#ff8664", `<rect x="156" y="24" width="14" height="96" rx="4" fill="#fff6e4"/><ellipse cx="112" cy="124" rx="52" ry="38" fill="#2b2b2b"/><ellipse cx="112" cy="124" rx="18" ry="14" fill="#f0c445"/>`),
-  },
-  {
-    id: "ufo",
-    name: "НЛО",
-    color: "#f0c445",
-    art: scene("#f0c445", "#ffe7a8", `<ellipse cx="118" cy="118" rx="74" ry="22" fill="#3a45b0"/><path d="M78 108c8-28 72-28 80 0z" fill="#dff4ff"/><circle cx="118" cy="100" r="8" fill="#ee5c32"/><circle cx="86" cy="118" r="5" fill="#f0c445"/><circle cx="118" cy="124" r="5" fill="#3c9a4a"/><circle cx="150" cy="118" r="5" fill="#e23b3b"/>`),
-  },
-  {
-    id: "water",
-    name: "Вода",
-    color: "#3a45b0",
-    art: scene("#3a45b0", "#5d68d6", `<path d="M16 118c28-26 48-26 76 0s48 26 76 0 48-26 76 0 36 26 60 8" fill="none" stroke="#b7e4ff" stroke-width="12" stroke-linecap="round"/><path d="M16 148c28-20 48-20 76 0s48 20 76 0 48-20 76 0" fill="none" stroke="#fff6e4" stroke-width="10" stroke-linecap="round"/><ellipse cx="118" cy="78" rx="16" ry="22" fill="#8fd4ff"/>`),
-  },
-  {
-    id: "arcade",
-    name: "Аркада",
-    color: "#ee5c32",
-    art: scene("#ee5c32", "#ff8664", `<rect x="62" y="128" width="112" height="30" rx="8" fill="#2b2b2b"/><rect x="110" y="64" width="14" height="70" rx="6" fill="#fff6e4"/><circle cx="117" cy="54" r="24" fill="#f0c445"/>`),
+    id: "textures",
+    title: "Текстуры и атмосфера",
+    hint: "Длинные звуки, которые тянутся и создают настроение.",
+    tag: "атмосфера",
   },
 ];
+
+// id совпадает с именем файла: firmware/samples_library/<id>.h и frontend/audio/<id>.wav
+const SOUND_DEFS = [
+  { id: "kalimba", name: "Калимба", emoji: "🪕", group: "events", tone: "sun" },
+  { id: "bell", name: "Колокольчик", emoji: "🔔", group: "events", tone: "sea" },
+  { id: "harp", name: "Арфа", emoji: "🎼", group: "events", tone: "fox" },
+  { id: "drop", name: "Капля", emoji: "💧", group: "events", tone: "sun" },
+  { id: "laser", name: "Лазер", emoji: "⚡", group: "events", tone: "sea" },
+  { id: "meow", name: "Котёнок", emoji: "🐱", group: "events", tone: "fox" },
+  { id: "kick", name: "Бочка", emoji: "🥁", group: "events", tone: "sun" },
+  { id: "coin", name: "Монетка", emoji: "🪙", group: "events", tone: "fox" },
+  { id: "clap", name: "Хлопок", emoji: "👏", group: "events", tone: "sun" },
+  { id: "tom", name: "Том-том", emoji: "🪘", group: "events", tone: "sea" },
+  { id: "bird", name: "Птичка", emoji: "🐦", group: "events", tone: "fox" },
+  { id: "spring", name: "Пружина", art: SPRING_ART, group: "events", tone: "sun" },
+  { id: "sparkle", name: "Искорки", emoji: "✨", group: "events", tone: "fox" },
+
+  { id: "rain", name: "Дождь", emoji: "🌧️", group: "textures", tone: "sea" },
+  { id: "crickets", name: "Сверчки", emoji: "🦗", group: "textures", tone: "sun" },
+  { id: "purr", name: "Мурлыкание", emoji: "🐈", group: "textures", tone: "fox" },
+  { id: "bubbles", name: "Пузырьки", emoji: "🫧", group: "textures", tone: "sea" },
+  { id: "wind", name: "Космический ветер", emoji: "🌬️", group: "textures", tone: "sun" },
+  { id: "robot", name: "Робот", emoji: "🤖", group: "textures", tone: "fox" },
+  { id: "organ", name: "Волшебный орган", emoji: "🎹", group: "textures", tone: "sea" },
+  { id: "choir", name: "Космический хор", emoji: "🎤", group: "textures", tone: "fox" },
+  { id: "chimes", name: "Музыка ветра", emoji: "🎐", group: "textures", tone: "sun" },
+  { id: "fire", name: "Костёр", emoji: "🔥", group: "textures", tone: "fox" },
+];
+
+const SOUNDS = SOUND_DEFS.map((sound) => ({
+  ...sound,
+  color: PALETTES[sound.tone].field,
+  art: sound.art || emojiArt(sound.tone, sound.emoji),
+}));
 
 const SLOT_META = [
   { id: "1", title: "Лево", phrase: "слева" },
@@ -125,8 +141,60 @@ function setHint(text) {
   hint.textContent = text;
 }
 
-const PHRASE_RATES = [1, 1.2599, 1.4983];
+// Короткие звуки играются тремя-четырьмя нотами; рисунок мелодии выбирается случайно.
+// Числа — полутона относительно исходной высоты семпла.
 const NOTE_STEP = 0.35;
+const EVENT_PATTERNS = [
+  { id: "up", notes: [0, 4, 7] },
+  { id: "down", notes: [7, 4, 0] },
+  { id: "peak", notes: [0, 7, 3] },
+  { id: "valley", notes: [7, 0, 4] },
+  { id: "up-down-up", notes: [0, 7, 2, 9] },
+  { id: "down-up-down", notes: [9, 2, 7, 0] },
+];
+
+// Текстуры играют непрерывной петлёй, а высота плавно скользит по этим точкам.
+const TEXTURE_SECONDS = 2.6;
+const TEXTURE_SHAPES = [
+  { id: "up", points: [0, 7] },
+  { id: "down", points: [0, -7] },
+  { id: "up-down", points: [0, 7, 0] },
+  { id: "down-up", points: [0, -7, 0] },
+  { id: "up-down-up", points: [0, 6, -1, 6] },
+  { id: "down-up-down", points: [0, -6, 1, -6] },
+];
+
+const lastShape = { events: "", textures: "" };
+
+function pickShape(list, kind) {
+  const options = list.filter((item) => item.id !== lastShape[kind]);
+  const chosen = options[Math.floor(Math.random() * options.length)];
+  lastShape[kind] = chosen.id;
+  return chosen;
+}
+
+function randomInt(min, max) {
+  return min + Math.floor(Math.random() * (max - min + 1));
+}
+
+function semitoneRate(semitones) {
+  return Math.pow(2, semitones / 12);
+}
+
+// Кривая скорости: косинусная интерполяция между точками даёт плавный ход без изломов.
+function glideCurve(points, count = 256) {
+  const curve = new Float32Array(count);
+  const spans = points.length - 1;
+  for (let i = 0; i < count; i += 1) {
+    const pos = (i / (count - 1)) * spans;
+    const seg = Math.min(Math.floor(pos), spans - 1);
+    const ease = (1 - Math.cos(Math.PI * (pos - seg))) / 2;
+    const semitones = points[seg] + (points[seg + 1] - points[seg]) * ease;
+    curve[i] = semitoneRate(semitones);
+  }
+  return curve;
+}
+
 const bufferLoads = new Map();
 let audioCtx = null;
 
@@ -168,7 +236,9 @@ function stopPreview() {
   const old = preview;
   preview = null;
   old.cancelled = true;
+  const fading = new Set((old.fades || []).map((item) => item.source));
   for (const source of old.sources) {
+    if (fading.has(source)) continue;
     try {
       source.onended = null;
       source.stop();
@@ -179,6 +249,27 @@ function stopPreview() {
       source.disconnect();
     } catch (_error) {
       /* узел уже отсоединён */
+    }
+  }
+  // Текстура обрывается быстрым затуханием, чтобы не щёлкало.
+  for (const { source, gain, ctx } of old.fades || []) {
+    try {
+      const now = ctx.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(0, now + 0.03);
+      source.onended = null;
+      source.stop(now + 0.04);
+      window.setTimeout(() => {
+        try {
+          source.disconnect();
+          gain.disconnect();
+        } catch (_error) {
+          /* узел уже отсоединён */
+        }
+      }, 120);
+    } catch (_error) {
+      /* текстура уже закончилась */
     }
   }
   clearPreviewHighlight();
@@ -194,7 +285,7 @@ function playSound(id, card, afterEnd) {
     return;
   }
 
-  const session = { cancelled: false, sources: [] };
+  const session = { cancelled: false, sources: [], fades: [] };
   preview = session;
   const target = card || gallery.querySelector(`.sound-card[data-sound="${id}"]`);
   if (target) {
@@ -212,10 +303,46 @@ function playSound(id, card, afterEnd) {
   loadBuffer(id).then((buffer) => {
     if (preview !== session) return;
     const startAt = ctx.currentTime + 0.02;
-    PHRASE_RATES.forEach((rate, index) => {
+    const sound = soundById(id);
+
+    if (sound && sound.group === "textures") {
+      // Один непрерывный проигрыш петли: высота скользит плавно, без новых запусков.
+      const shape = pickShape(TEXTURE_SHAPES, "textures");
+      const base = randomInt(-2, 2);
+      const scale = 0.7 + Math.random() * 0.5;
+      const points = shape.points.map((point) => base + point * scale);
+      const curve = glideCurve(points);
+      const endAt = startAt + TEXTURE_SECONDS;
+
       const source = ctx.createBufferSource();
       source.buffer = buffer;
-      source.playbackRate.value = rate;
+      source.loop = true;
+      source.playbackRate.setValueAtTime(curve[0], startAt);
+      source.playbackRate.setValueCurveAtTime(curve, startAt, TEXTURE_SECONDS);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, startAt);
+      gain.gain.linearRampToValueAtTime(1, startAt + 0.04);
+      gain.gain.setValueAtTime(1, endAt - 0.12);
+      gain.gain.linearRampToValueAtTime(0, endAt);
+
+      source.connect(gain);
+      gain.connect(ctx.destination);
+      source.start(startAt);
+      source.stop(endAt + 0.02);
+      source.onended = finish;
+      session.sources.push(source);
+      session.fades.push({ source, gain, ctx });
+      return;
+    }
+
+    // Короткие звуки: ноты идут вверх, вниз или зигзагом, с небольшим случайным сдвигом.
+    const pattern = pickShape(EVENT_PATTERNS, "events");
+    const shift = randomInt(-3, 2);
+    pattern.notes.forEach((semitones, index) => {
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.playbackRate.value = semitoneRate(semitones + shift);
       source.connect(ctx.destination);
       source.start(startAt + index * NOTE_STEP);
       session.sources.push(source);
@@ -238,33 +365,66 @@ function bounce(element) {
 
 function renderGallery() {
   gallery.replaceChildren();
-  for (const sound of SOUNDS) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "sound-card";
-    button.dataset.sound = sound.id;
-    button.draggable = true;
-    button.setAttribute("aria-pressed", "false");
-    button.setAttribute("aria-label", `Послушать и выбрать: ${sound.name}`);
+  for (const group of GROUPS) {
+    const items = SOUNDS.filter((sound) => sound.group === group.id);
 
-    const art = document.createElement("span");
-    art.className = "art";
-    art.innerHTML = sound.art;
+    const section = document.createElement("section");
+    section.className = "sound-group";
+    section.dataset.group = group.id;
+    section.setAttribute("aria-labelledby", `group-${group.id}`);
 
-    const meta = document.createElement("span");
-    meta.className = "meta";
+    const head = document.createElement("div");
+    head.className = "group-head";
 
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = sound.name;
+    const title = document.createElement("h3");
+    title.className = "group-title";
+    title.id = `group-${group.id}`;
+    title.textContent = group.title;
 
-    const by = document.createElement("span");
-    by.className = "by";
-    by.textContent = "семпл";
+    const count = document.createElement("span");
+    count.className = "group-count";
+    count.textContent = String(items.length);
 
-    meta.append(name, by);
-    button.append(art, meta);
-    gallery.appendChild(button);
+    const hintText = document.createElement("p");
+    hintText.className = "group-hint";
+    hintText.textContent = group.hint;
+
+    head.append(title, count, hintText);
+
+    const grid = document.createElement("div");
+    grid.className = "gallery-grid";
+
+    for (const sound of items) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "sound-card";
+      button.dataset.sound = sound.id;
+      button.draggable = true;
+      button.setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-label", `Послушать и выбрать: ${sound.name}`);
+
+      const art = document.createElement("span");
+      art.className = "art";
+      art.innerHTML = sound.art;
+
+      const meta = document.createElement("span");
+      meta.className = "meta";
+
+      const name = document.createElement("span");
+      name.className = "name";
+      name.textContent = sound.name;
+
+      const by = document.createElement("span");
+      by.className = "by";
+      by.textContent = group.tag;
+
+      meta.append(name, by);
+      button.append(art, meta);
+      grid.appendChild(button);
+    }
+
+    section.append(head, grid);
+    gallery.appendChild(section);
   }
 }
 
@@ -546,12 +706,6 @@ async function uploadFirmware() {
     }
     showStatus("ok", "Ура! Синтезатор обновлён. Можно светить на датчики и крутить ручку.");
     celebrate();
-    const cheer = [slots["1"], slots["2"], slots["3"]];
-    const playCheer = (index) => {
-      if (index >= cheer.length) return;
-      playSound(cheer[index], null, () => playCheer(index + 1));
-    };
-    playCheer(0);
   } catch (_error) {
     showStatus("error", "Не удалось связаться с конфигуратором. Проверь, что окно START_SYNTH.bat ещё открыто.");
   } finally {

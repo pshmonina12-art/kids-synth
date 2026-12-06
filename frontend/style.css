@@ -132,6 +132,47 @@ h2 {
 }
 
 .gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-bottom: 14px;
+}
+
+.group-title {
+  margin: 0;
+  color: #2b2b2b;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.group-count {
+  min-width: 2em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.group-hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: #4a4a4a;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: 16px;
@@ -415,7 +456,7 @@ h2 {
   h1 { font-size: 2rem; }
   .hero-card { grid-template-columns: 1fr; }
   .hero-card .art { min-height: 140px; }
-  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
   .sound-card .name { font-size: 0.95rem; }
   .slots { grid-template-columns: 1fr; }
 }
