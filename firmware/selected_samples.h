@@ -18,20 +18,20 @@
  * Сейчас доступны: bell, rain, laser, robot, organ, bass, ufo, water, arcade.
  */
 
-#include "samples_library/organ.h"  // семпл 1 — орган
-#include "samples_library/chimes.h" // семпл 2 — музыка ветра
-#include "samples_library/sparkle.h" // семпл 3 — искорки
+#include "samples_library/choir.h"  // семпл 1 — хор
+#include "samples_library/bird.h"   // семпл 2 — птичка
+#include "samples_library/chimes.h" // семпл 3 — музыка ветра
 
-#define SAMPLE1_DATA       ORGAN_DATA
-#define SAMPLE1_NUM_CELLS  ORGAN_NUM_CELLS
-#define SAMPLE1_SAMPLERATE ORGAN_SAMPLERATE
+#define SAMPLE1_DATA       CHOIR_DATA
+#define SAMPLE1_NUM_CELLS  CHOIR_NUM_CELLS
+#define SAMPLE1_SAMPLERATE CHOIR_SAMPLERATE
 
-#define SAMPLE2_DATA       CHIMES_DATA
-#define SAMPLE2_NUM_CELLS  CHIMES_NUM_CELLS
-#define SAMPLE2_SAMPLERATE CHIMES_SAMPLERATE
+#define SAMPLE2_DATA       BIRD_DATA
+#define SAMPLE2_NUM_CELLS  BIRD_NUM_CELLS
+#define SAMPLE2_SAMPLERATE BIRD_SAMPLERATE
 
-#define SAMPLE3_DATA       SPARKLE_DATA
-#define SAMPLE3_NUM_CELLS  SPARKLE_NUM_CELLS
-#define SAMPLE3_SAMPLERATE SPARKLE_SAMPLERATE
+#define SAMPLE3_DATA       CHIMES_DATA
+#define SAMPLE3_NUM_CELLS  CHIMES_NUM_CELLS
+#define SAMPLE3_SAMPLERATE CHIMES_SAMPLERATE
 
 #endif /* SELECTED_SAMPLES_H_ */

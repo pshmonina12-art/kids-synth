@@ -509,14 +509,71 @@ def snd_wind(rng):
     return (b1 + 0.6 * b2 + low) * (0.75 + 0.25 * sin_c(1, 0.3))
 
 
+def _vocoder_env(x, attack=0.006, release=0.04):
+    """Огибающая полосы. Считается по трём копиям, чтобы петля осталась бесшовной."""
+    rect = np.abs(np.tile(x, 3))
+    out = np.empty_like(rect)
+    env = 0.0
+    a_atk = np.exp(-1.0 / (attack * SR))
+    a_rel = np.exp(-1.0 / (release * SR))
+    for i, sample in enumerate(rect):
+        coef = a_atk if sample > env else a_rel
+        env = coef * env + (1.0 - coef) * sample
+        out[i] = env
+    return out[N:2 * N]
+
+
 def snd_robot(rng):
-    f0c = 44  # 110 Гц
-    f = loop_hz(f0c) * (1.0 + 0.025 * sin_c(2))
-    saw = saw_bl(phase_from(f), f, rolloff=1.0)
-    ring = saw * sin_c(69)  # кольцевая модуляция ~172 Гц
-    a = 0.55 * ring + 0.45 * saw
-    x = a + 1.2 * resonator(a, 700, 5.0, circ=True) + 0.8 * resonator(a, 1500, 6.0, circ=True)
-    return x * (0.65 + 0.35 * sin_c(5))
+    """Робот поёт как космический хор: рот переходит от «а» к «о» и обратно, сверху вокодер."""
+    src = np.zeros(N)
+    carrier = np.zeros(N)
+    # Несколько голосов, как у хора, но с более жёсткой несущей для роботного тембра.
+    for cycles, detune, weight in ((44, 0, 1.15), (44, 1, 0.55), (66, 0, 0.42), (88, -1, 0.28)):
+        c = cycles + detune
+        f = loop_hz(c) * (1.0 + 0.008 * sin_c(3, rng.uniform()))
+        phase = phase_from(f)
+        src += weight * saw_bl(phase, f, rolloff=1.05)
+        carrier += weight * saw_bl(phase, f, rolloff=0.75)
+    src += 0.08 * periodic_noise(rng, 0.3)
+
+    # Как в космическом хоре: за оборот петли рот открывается от «А» к «О» и закрывается обратно.
+    m = 0.5 - 0.5 * np.cos(TWO_PI * U)
+    a_f = (760.0, 1200.0, 2650.0)
+    o_f = (470.0, 820.0, 2780.0)
+    gains = (1.0, 0.74, 0.30)
+    qs = (7.5, 8.5, 10.0)
+    vowel = np.zeros(N)
+    for (fa, fo), gain, q in zip(zip(a_f, o_f), gains, qs):
+        vowel += gain * svf(src, fa + (fo - fa) * m, q, "bp", circ=True)
+
+    edges = (160, 280, 420, 600, 820, 1100, 1450, 1900, 2500, 3300, 4300, 5600)
+    vocoded = np.zeros(N)
+    for lo, hi in zip(edges, edges[1:]):
+        mod_band = bandpass(vowel, lo, hi, circ=True)
+        car_band = bandpass(carrier, lo, hi, circ=True)
+        env = _vocoder_env(mod_band, attack=0.014, release=0.08)
+        vocoded += car_band * env
+
+    # Вокодера больше, живой голос тише. Лёгкий дисторшн добавляет роботный край, не ломая гласную.
+    mixed = 0.84 * unit(vocoded) + 0.32 * unit(vowel)
+    peak = np.abs(mixed).max()
+    driven = np.tanh(1.65 * mixed / peak) if peak > 1e-9 else mixed
+    return reverb(driven, rt60=0.42, wet=0.2, circ=True)
+
+
+def snd_siren(rng):
+    """Сирена: мягкий вой вверх и вниз за один оборот петли."""
+    wail = 0.5 - 0.5 * np.cos(TWO_PI * U)
+    freq = 620.0 + 760.0 * wail
+    phase = phase_from(freq)
+    total = phase[-1] + freq[-1] / SR
+    phase = phase * (np.round(total) / total)
+    tone = np.sin(TWO_PI * phase)
+    tone += 0.18 * np.sin(TWO_PI * 2.0 * phase)
+    tone += 0.05 * np.sin(TWO_PI * 3.0 * phase)
+    horn = np.tanh(1.15 * tone)
+    air = 0.04 * bandpass(periodic_noise(rng, 0.6), 900, 2400, circ=True)
+    return horn + air
 
 
 def snd_organ(rng):
@@ -602,7 +659,6 @@ SOUNDS = (
     ("laser", "events", snd_laser, "event"),
     ("meow", "events", snd_meow, "event"),
     ("kick", "events", snd_kick, "event"),
-    ("coin", "events", snd_coin, "event"),
     ("clap", "events", snd_clap, "event"),
     ("tom", "events", snd_tom, "event"),
     ("bird", "events", snd_bird, "event"),
@@ -619,6 +675,7 @@ SOUNDS = (
     ("choir", "textures", snd_choir, "loop"),
     ("chimes", "textures", snd_chimes, "loop"),
     ("fire", "textures", snd_fire, "loop"),
+    ("siren", "textures", snd_siren, "loop"),
 )
 
 SOUND_NAMES = tuple(item[0] for item in SOUNDS)

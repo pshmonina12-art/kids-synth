@@ -40,7 +40,6 @@ SAMPLE_COMMENTS = {
     "drop": "капля",
     "meow": "котёнок",
     "kick": "бочка",
-    "coin": "монетка",
     "clap": "хлопок",
     "tom": "том-том",
     "bird": "птичка",
@@ -53,6 +52,7 @@ SAMPLE_COMMENTS = {
     "choir": "хор",
     "chimes": "музыка ветра",
     "fire": "костёр",
+    "siren": "сирена",
 }
 
 FQBN_BY_BOOTLOADER = {
@@ -479,7 +479,9 @@ def index():
 def audio_file(filename: str):
     if not re.fullmatch(r"[A-Za-z0-9_-]+\.wav", filename):
         return "Не найдено", 404
-    return send_from_directory(FRONTEND / "audio", filename, mimetype="audio/wav")
+    response = send_from_directory(FRONTEND / "audio", filename, mimetype="audio/wav")
+    response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 @app.get("/<path:filename>")

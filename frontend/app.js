@@ -23,54 +23,77 @@ function emojiArt(tone, emoji) {
   );
 }
 
-// Пружина рисуется вручную: подходящего эмодзи нет.
+// Пружина, калимба, музыка ветра и арфа рисуются вручную: эмодзи на инструмент не похожи.
 const SPRING_ART = scene(
   PALETTES.sun.field,
   PALETTES.sun.disk,
   `<rect x="94" y="44" width="48" height="12" rx="6" fill="#2b2b2b"/><path d="M118 56L96 66L140 78L96 90L140 102L96 114L140 126L118 140" fill="none" stroke="#ee5c32" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="88" y="140" width="60" height="14" rx="6" fill="#2b2b2b"/>`
 );
 
+const KALIMBA_ART = scene(
+  PALETTES.sun.field,
+  PALETTES.sun.disk,
+  `<rect x="58" y="46" width="120" height="112" rx="18" fill="#ee5c32"/><rect x="68" y="56" width="100" height="92" rx="12" fill="#ff9a72"/><circle cx="118" cy="128" r="13" fill="#2b2b2b"/><rect x="74" y="86" width="88" height="9" rx="3" fill="#2b2b2b"/><g fill="#fff6e4"><rect x="80" y="54" width="8" height="58" rx="3"/><rect x="92" y="48" width="8" height="66" rx="3"/><rect x="104" y="44" width="8" height="72" rx="3"/><rect x="116" y="42" width="8" height="76" rx="3"/><rect x="128" y="46" width="8" height="70" rx="3"/><rect x="140" y="52" width="8" height="62" rx="3"/><rect x="152" y="58" width="8" height="54" rx="3"/></g>`
+);
+
+const HARP_ART = scene(
+  PALETTES.fox.field,
+  PALETTES.fox.disk,
+  `<rect x="64" y="150" width="108" height="16" rx="6" fill="#2b2b2b"/><path d="M78 150V52" stroke="#fff6e4" stroke-width="16" stroke-linecap="round"/><rect x="66" y="38" width="26" height="14" rx="4" fill="#f0c445"/><path d="M78 46C112 28 168 42 164 88C160 124 142 142 108 150" fill="none" stroke="#fff6e4" stroke-width="13" stroke-linecap="round"/><path d="M90 148L150 148L156 102L92 68Z" fill="#f0c445"/><g stroke="#2b2b2b" stroke-width="1.7" stroke-linecap="round"><path d="M98 62V140"/><path d="M108 58V136"/><path d="M118 56V130"/><path d="M128 58V122"/><path d="M138 64V114"/><path d="M148 74V106"/></g>`
+);
+
+const CHIMES_ART = scene(
+  PALETTES.sun.field,
+  PALETTES.sun.disk,
+  `<rect x="114" y="28" width="8" height="18" rx="3" fill="#2b2b2b"/><ellipse cx="118" cy="48" rx="48" ry="11" fill="none" stroke="#ee5c32" stroke-width="8"/><g fill="#fff6e4"><rect x="76" y="54" width="11" height="58" rx="4"/><rect x="92" y="54" width="11" height="74" rx="4"/><rect x="108" y="54" width="11" height="86" rx="4"/><rect x="124" y="54" width="11" height="70" rx="4"/><rect x="140" y="54" width="11" height="54" rx="4"/></g><circle cx="118" cy="108" r="9" fill="#2b2b2b"/><rect x="116" y="114" width="4" height="28" fill="#2b2b2b"/><circle cx="118" cy="152" r="13" fill="#ee5c32"/>`
+);
+
 const GROUPS = [
   {
-    id: "events",
-    title: "События и удары",
-    hint: "Короткие звуки: щипок, бам, динь!",
-    tag: "удар",
+    id: "instruments",
+    title: "Музыкальные инструменты",
+    hint: "Калимба, барабан, колокольчик и другие инструменты.",
   },
   {
-    id: "textures",
-    title: "Текстуры и атмосфера",
-    hint: "Длинные звуки, которые тянутся и создают настроение.",
-    tag: "атмосфера",
+    id: "world",
+    title: "Звуки окружающего мира",
+    hint: "Дождь, птицы, сирена и то, что можно услышать вокруг.",
+  },
+  {
+    id: "imagined",
+    title: "Выдуманные звуки",
+    hint: "Лазер, робот и звуки, которых нет в обычной жизни.",
   },
 ];
 
 // id совпадает с именем файла: firmware/samples_library/<id>.h и frontend/audio/<id>.wav
+// play: events — короткая фраза, textures — длинная петля. group — только подпись на сайте.
 const SOUND_DEFS = [
-  { id: "kalimba", name: "Калимба", emoji: "🪕", group: "events", tone: "sun" },
-  { id: "bell", name: "Колокольчик", emoji: "🔔", group: "events", tone: "sea" },
-  { id: "harp", name: "Арфа", emoji: "🎼", group: "events", tone: "fox" },
-  { id: "drop", name: "Капля", emoji: "💧", group: "events", tone: "sun" },
-  { id: "laser", name: "Лазер", emoji: "⚡", group: "events", tone: "sea" },
-  { id: "meow", name: "Котёнок", emoji: "🐱", group: "events", tone: "fox" },
-  { id: "kick", name: "Бочка", emoji: "🥁", group: "events", tone: "sun" },
-  { id: "coin", name: "Монетка", emoji: "🪙", group: "events", tone: "fox" },
-  { id: "clap", name: "Хлопок", emoji: "👏", group: "events", tone: "sun" },
-  { id: "tom", name: "Том-том", emoji: "🪘", group: "events", tone: "sea" },
-  { id: "bird", name: "Птичка", emoji: "🐦", group: "events", tone: "fox" },
-  { id: "spring", name: "Пружина", art: SPRING_ART, group: "events", tone: "sun" },
-  { id: "sparkle", name: "Искорки", emoji: "✨", group: "events", tone: "fox" },
+  { id: "kalimba", name: "Калимба", art: KALIMBA_ART, group: "instruments", play: "events", tone: "sun" },
+  { id: "bell", name: "Колокольчик", emoji: "🔔", group: "instruments", play: "events", tone: "sea" },
+  { id: "harp", name: "Арфа", art: HARP_ART, group: "instruments", play: "events", tone: "fox" },
+  { id: "kick", name: "Бочка", emoji: "🥁", group: "instruments", play: "events", tone: "sun" },
+  { id: "tom", name: "Том-том", emoji: "🪘", group: "instruments", play: "events", tone: "sea" },
+  { id: "chimes", name: "Музыка ветра", art: CHIMES_ART, group: "instruments", play: "textures", tone: "sun" },
 
-  { id: "rain", name: "Дождь", emoji: "🌧️", group: "textures", tone: "sea" },
-  { id: "crickets", name: "Сверчки", emoji: "🦗", group: "textures", tone: "sun" },
-  { id: "purr", name: "Мурлыкание", emoji: "🐈", group: "textures", tone: "fox" },
-  { id: "bubbles", name: "Пузырьки", emoji: "🫧", group: "textures", tone: "sea" },
-  { id: "wind", name: "Космический ветер", emoji: "🌬️", group: "textures", tone: "sun" },
-  { id: "robot", name: "Робот", emoji: "🤖", group: "textures", tone: "fox" },
-  { id: "organ", name: "Волшебный орган", emoji: "🎹", group: "textures", tone: "sea" },
-  { id: "choir", name: "Космический хор", emoji: "🎤", group: "textures", tone: "fox" },
-  { id: "chimes", name: "Музыка ветра", emoji: "🎐", group: "textures", tone: "sun" },
-  { id: "fire", name: "Костёр", emoji: "🔥", group: "textures", tone: "fox" },
+  { id: "drop", name: "Капля", emoji: "💧", group: "world", play: "events", tone: "sun" },
+  { id: "meow", name: "Котёнок", emoji: "🐱", group: "world", play: "events", tone: "fox" },
+  { id: "spring", name: "Пружина", art: SPRING_ART, group: "world", play: "events", tone: "sun" },
+  { id: "clap", name: "Хлопок", emoji: "👏", group: "world", play: "events", tone: "sun" },
+  { id: "bird", name: "Птичка", emoji: "🐦", group: "world", play: "events", tone: "fox" },
+  { id: "rain", name: "Дождь", emoji: "🌧️", group: "world", play: "textures", tone: "sea" },
+  { id: "crickets", name: "Сверчки", emoji: "🦗", group: "world", play: "textures", tone: "sun" },
+  { id: "purr", name: "Мурлыкание", emoji: "🐈", group: "world", play: "textures", tone: "fox" },
+  { id: "bubbles", name: "Пузырьки", emoji: "🫧", group: "world", play: "textures", tone: "sea" },
+  { id: "fire", name: "Костёр", emoji: "🔥", group: "world", play: "textures", tone: "fox" },
+  { id: "siren", name: "Сирена", emoji: "🚨", group: "world", play: "textures", tone: "sea" },
+
+  { id: "laser", name: "Лазер", emoji: "⚡", group: "imagined", play: "events", tone: "sea" },
+  { id: "sparkle", name: "Волшебные искорки", emoji: "✨", group: "imagined", play: "events", tone: "fox" },
+  { id: "wind", name: "Космический ветер", emoji: "🌬️", group: "imagined", play: "textures", tone: "sun" },
+  { id: "robot", name: "Робот", emoji: "🤖", group: "imagined", play: "textures", tone: "fox" },
+  { id: "organ", name: "Волшебный орган", emoji: "🎹", group: "imagined", play: "textures", tone: "sea" },
+  { id: "choir", name: "Космический хор", emoji: "🎤", group: "imagined", play: "textures", tone: "fox" },
 ];
 
 const SOUNDS = SOUND_DEFS.map((sound) => ({
@@ -305,7 +328,7 @@ function playSound(id, card, afterEnd) {
     const startAt = ctx.currentTime + 0.02;
     const sound = soundById(id);
 
-    if (sound && sound.group === "textures") {
+    if (sound && sound.play === "textures") {
       // Один непрерывный проигрыш петли: высота скользит плавно, без новых запусков.
       const shape = pickShape(TEXTURE_SHAPES, "textures");
       const base = randomInt(-2, 2);
@@ -414,11 +437,7 @@ function renderGallery() {
       name.className = "name";
       name.textContent = sound.name;
 
-      const by = document.createElement("span");
-      by.className = "by";
-      by.textContent = group.tag;
-
-      meta.append(name, by);
+      meta.append(name);
       button.append(art, meta);
       grid.appendChild(button);
     }
